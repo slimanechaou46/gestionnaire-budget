@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #222;
+}
+
+.page {
+    width: 85%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.intro {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.cartes {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.carte, .bloc {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.carte {
+    flex: 1;
+}
+
+.carte p {
+    color: #666;
+    margin-top: 0;
+}
+
+.carte h2 {
+    margin-bottom: 0;
+}
+
+.bloc {
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+button {
+    background: #2457a6;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.supprimer {
+    color: #c0392b;
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    .cartes {
+        flex-direction: column;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+}

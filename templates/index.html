@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestionnaire de budget</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <h1>Mon gestionnaire de budget</h1>
+        <p class="intro">Suivez simplement vos revenus et vos dépenses.</p>
+
+        <div class="cartes">
+            <div class="carte">
+                <p>Revenus</p>
+                <h2>{{ "%.2f"|format(revenus) }} €</h2>
+            </div>
+            <div class="carte">
+                <p>Dépenses</p>
+                <h2>{{ "%.2f"|format(depenses) }} €</h2>
+            </div>
+            <div class="carte">
+                <p>Solde</p>
+                <h2>{{ "%.2f"|format(solde) }} €</h2>
+            </div>
+        </div>
+
+        <div class="bloc">
+            <h2>Ajouter une opération</h2>
+            <form method="POST">
+                <label>Type</label>
+                <select name="type" required>
+                    <option value="Revenu">Revenu</option>
+                    <option value="Depense">Dépense</option>
+                </select>
+
+                <label>Catégorie</label>
+                <input type="text" name="categorie" placeholder="Exemple : courses" required>
+
+                <label>Montant (€)</label>
+                <input type="number" name="montant" step="0.01" min="0.01" required>
+
+                <label>Date</label>
+                <input type="date" name="date" required>
+
+                <button type="submit">Ajouter</button>
+            </form>
+        </div>
+
+        <div class="bloc">
+            <h2>Historique</h2>
+            {% if operations %}
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Montant</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+                {% for operation in operations %}
+                <tr>
+                    <td>{{ operation[1] }}</td>
+                    <td>{{ operation[2] }}</td>
+                    <td>{{ "%.2f"|format(operation[3]) }} €</td>
+                    <td>{{ operation[4] }}</td>
+                    <td><a class="supprimer" href="/supprimer/{{ operation[0] }}">Supprimer</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>Aucune opération pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
